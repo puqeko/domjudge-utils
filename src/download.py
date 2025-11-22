@@ -19,6 +19,7 @@ def download_teams(args, config):
     location = Path(args.output) / f"teams-{datetime.now().isoformat()}.bkup.json"
     with open(location, "w") as f:
         json.dump(r_teams.json(), f, indent=2, sort_keys=True)
+    print(location)
 
 
 def download_users(args, config):
@@ -27,6 +28,7 @@ def download_users(args, config):
     location = Path(args.output) / f"users-{datetime.now().isoformat()}.bkup.json"
     with open(location, "w") as f:
         json.dump(r_users.json(), f, indent=2, sort_keys=True)
+    print(location)
 
 
 def download_affiliations(_args, config):
@@ -87,6 +89,7 @@ def download_submissions(args, config):
         for future in futures:
             future.result()
     print()
+    print(output_dir)
 
 
 def download_scoreboard(args, config):
@@ -98,5 +101,7 @@ def download_scoreboard(args, config):
         f"{config.baseurl}/api/v4/contests/{args.cid}/scoreboard", auth=config.auth
     )
     r.raise_for_status()
-    with open(Path(args.output) / f"contests/{args.cid}/scoreboard.json", "w") as f:
+    path = Path(args.output) / f"contests/{args.cid}/scoreboard.json"
+    with open(path, "w") as f:
         f.write(json.dumps(r.json(), indent=2, sort_keys=True))
+    print(path)
