@@ -1,0 +1,22 @@
+# Environment variables with secrets
+.env
+
+# Backup files
+bkup
+*.bkup.json
+*.bkup.csv
+
+# Output files
+out.html
+out.txt
+downloads
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info
+
+.DS_Store
